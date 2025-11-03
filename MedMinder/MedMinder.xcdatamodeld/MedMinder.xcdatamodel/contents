@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22758" systemVersion="23F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="YES" userDefinedModelVersionIdentifier="">
+    <entity name="DeckEntity" representedClassName="DeckEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="color" optional="YES" attributeType="String"/>
+        <attribute name="createdDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="mnemonicCount" optional="NO" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="isFavorite" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <relationship name="mnemonics" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="MnemonicEntity" inverseName="deck" inverseEntity="MnemonicEntity"/>
+    </entity>
+    <entity name="MnemonicEntity" representedClassName="MnemonicEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="createdDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="deckID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="easeFactor" optional="NO" attributeType="Double" defaultValueString="2.5" usesScalarValueType="YES"/>
+        <attribute name="explanation" optional="NO" attributeType="String"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="interval" optional="NO" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="mnemonic" optional="NO" attributeType="String"/>
+        <attribute name="nextReviewDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="repetitions" optional="NO" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="style" optional="NO" attributeType="String"/>
+        <attribute name="topic" optional="NO" attributeType="String"/>
+        <relationship name="deck" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="DeckEntity" inverseName="mnemonics" inverseEntity="DeckEntity"/>
+    </entity>
+</model>
+
